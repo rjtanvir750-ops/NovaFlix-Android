@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0b0714" />
+<meta name="description" content="RJFlix Studio — 4K ভিডিও স্ট্রিমিং, সেফ ব্রাউজার, ডাউনলোডার, মিউজিক ও ১০০+ AI টুল এক জায়গায়।" />
+<title>RJFlix Studio — Ultimate Video Downloader & AI Hub</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23a970ff'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M22 18h9c5 0 9 4 9 9 0 4-2 7-6 8l7 11h-8l-6-10h-1v10h-4V18zm4 4v10h5c3 0 5-2 5-5s-2-5-5-5h-5z' fill='%23fff'/%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg: #07050c;
+    --bg-2: #0e0a18;
+    --surface: rgba(24, 18, 38, .78);
+    --surface-2: rgba(35, 27, 54, .65);
+    --border: rgba(255, 255, 255, .08);
+    --border-strong: rgba(169, 112, 255, .35);
+    --text: #f4f1fb;
+    --muted: #a79fbd;
+    --accent: #a970ff;
+    --accent-2: #7c3aed;
+    --accent-soft: rgba(169, 112, 255, .14);
+    --danger: #ff5c7a;
+    --ok: #38e0a5;
+    --radius: 18px;
+    --radius-sm: 12px;
+    --shadow: 0 18px 45px rgba(0, 0, 0, .55);
+    --nav-h: 66px;
+    --side-w: 264px;
+  }
+  [data-theme="light"] {
+    --bg: #f5f2fb;
+    --bg-2: #ebe5f7;
+    --surface: rgba(255, 255, 255, .88);
+    --surface-2: rgba(240, 235, 250, .9);
+    --border: rgba(40, 20, 80, .1);
+    --border-strong: rgba(124, 58, 237, .3);
+    --text: #1a1028;
+    --muted: #6b5f82;
+    --accent: #7c3aed;
+    --accent-2: #5b21b6;
+    --accent-soft: rgba(124, 58, 237, .1);
+    --shadow: 0 18px 45px rgba(60, 30, 120, .14);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: "Plus Jakarta Sans", "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(124, 58, 237, .28), transparent 60%),
+      radial-gradient(700px 420px at -10% 40%, rgba(56, 224, 165, .08), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    overflow: hidden;
+  }
+  button, input { font: inherit; color: inherit; }
+  a { color: var(--accent); text-decoration: none; }
+  ::selection { background: var(--accent); color: #fff; }
+
+  /* ---------- App shell ---------- */
+  .app { display: grid; grid-template-columns: var(--side-w) 1fr; height: 100dvh; }
+
+  .sidebar {
+    background: linear-gradient(180deg, rgba(20, 14, 34, .96), rgba(10, 7, 18, .96));
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    padding: 18px 14px 14px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  [data-theme="light"] .sidebar { background: linear-gradient(180deg, #fff, #f6f2fd); }
+  .brand { display: flex; align-items: center; gap: 12px; padding: 4px 6px 16px; }
+  .brand-logo {
+    width: 44px; height: 44px; border-radius: 14px; flex: none;
+    display: grid; place-items: center;
+    background: linear-gradient(135deg, #b983ff, #7c3aed);
+    box-shadow: 0 8px 24px rgba(124, 58, 237, .45);
+    font-weight: 800; font-size: 18px; letter-spacing: -0.5px; color: #fff;
+  }
+  .brand-name { font-size: 18px; font-weight: 800; letter-spacing: -0.2px; }
+  .brand-name span { color: var(--accent); }
+  .brand-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+
+  .side-section-title {
+    font-size: 11px; text-transform: uppercase; letter-spacing: .12em;
+    color: var(--muted); padding: 14px 10px 6px; font-weight: 700;
+  }
+  .menu { display: flex; flex-direction: column; gap: 2px; }
+  .menu-item {
+    display: flex; align-items: center; gap: 12px;
+    width: 100%; padding: 11px 12px; margin: 0; border: 0; cursor: pointer;
+    background: transparent; border-radius: 12px; text-align: left;
+    color: var(--muted); font-size: 14.5px; font-weight: 600;
+    transition: background .16s, color .16s, transform .1s;
+  }
+  .menu-item:hover { background: var(--surface-2); color: var(--text); }
+  .menu-item:active { transform: scale(.985); }
+  .menu-item.active { background: var(--accent-soft); color: var(--text); }
+  .menu-item.active .mi-icon { color: var(--accent); }
+  .menu-item .mi-icon { width: 22px; height: 22px; flex: none; display: grid; place-items: center; color: var(--muted); }
+  .menu-item svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .mi-badge {
+    margin-left: auto; font-size: 10.5px; font-weight: 700; padding: 2px 7px;
+    border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+    border: 1px solid var(--border-strong);
+  }
+  .sidebar-foot { margin-top: auto; padding: 14px 8px 4px; }
+  .storage-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px;
+    font-size: 12px; color: var(--muted);
+  }
+  .storage-card b { color: var(--text); font-size: 12.5px; }
+  .bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,.08); margin-top: 8px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; width: 38%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), #38e0a5); }
+
+  .main-col { display: flex; flex-direction: column; min-width: 0; height: 100dvh; position: relative; }
+
+  /* ---------- Top bar ---------- */
+  .topbar {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 16px;
+    background: linear-gradient(180deg, rgba(7, 5, 12, .92), rgba(7, 5, 12, .55));
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 20;
+  }
+  [data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(245, 242, 251, .95), rgba(245, 242, 251, .6)); }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 12px; border: 1px solid transparent;
+    background: transparent; display: grid; place-items: center; cursor: pointer; color: var(--text);
+    transition: background .15s, border-color .15s;
+  }
+  .icon-btn:hover { background: var(--surface-2); border-color: var(--border); }
+  .icon-btn svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .menu-toggle { display: none; }
+  .search {
+    flex: 1; max-width: 460px; position: relative;
+  }
+  .search input {
+    width: 100%; height: 42px; border-radius: 13px; padding: 0 14px 0 40px;
+    background: var(--surface); border: 1px solid var(--border); outline: none; font-size: 14px;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .search input:focus { border-color: var(--border-strong); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; color: var(--muted); fill: none; stroke: currentColor; stroke-width: 2; }
+  .top-actions { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+  .avatar {
+    width: 38px; height: 38px; border-radius: 50%; margin-left: 4px;
+    background: linear-gradient(135deg, #b983ff, #5b21b6);
+    display: grid; place-items: center; font-weight: 800; font-size: 13px; color: #fff;
+    border: 2px solid var(--border-strong); cursor: pointer;
+  }
+  .dot { position: relative; }
+  .dot::after { content: ""; position: absolute; top: 9px; right: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--bg); }
+
+  /* ---------- Views ---------- */
+  .content { flex: 1; overflow-y: auto; padding: 20px 18px calc(var(--nav-h) + 34px); scroll-behavior: smooth; }
+  .view { display: none; animation: fadeUp .28s ease both; }
+  .view.active { display: block; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .hero {
+    position: relative; overflow: hidden;
+    border-radius: 24px; padding: 26px 24px;
+    background:
+      radial-gradient(600px 280px at 90% 0%, rgba(169, 112, 255, .35), transparent 60%),
+      linear-gradient(150deg, #1a1030, #0f0a1c 60%);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+  }
+  [data-theme="light"] .hero { background: radial-gradient(600px 280px at 90% 0%, rgba(124, 58, 237, .28), transparent 60%), linear-gradient(150deg, #fff, #f1eafd 60%); }
+  .hero-kicker { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--border-strong); padding: 5px 11px; border-radius: 999px; }
+  .hero h1 { font-size: clamp(24px, 4vw, 38px); line-height: 1.18; margin: 14px 0 8px; letter-spacing: -0.6px; font-weight: 800; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p { color: var(--muted); max-width: 640px; margin: 0 0 18px; font-size: 14.5px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px;
+    border-radius: 13px; border: 1px solid var(--border); background: var(--surface-2);
+    font-weight: 700; font-size: 14px; cursor: pointer; transition: transform .12s, box-shadow .15s, border-color .15s;
+  }
+  .btn:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+  .btn:active { transform: scale(.98); }
+  .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: transparent; color: #fff; box-shadow: 0 10px 26px rgba(124, 58, 237, .4); }
+  .hero-stats { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .stat b { display: block; font-size: 20px; letter-spacing: -0.3px; }
+  .stat span { font-size: 12px; color: var(--muted); }
+
+  .section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 24px 2px 12px; }
+  .section-head h2 { font-size: 17px; margin: 0; letter-spacing: -0.2px; }
+  .section-head .link { font-size: 12.5px; font-weight: 600; background: none; border: 0; cursor: pointer; color: var(--accent); }
+
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+  .grid.wide { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px; cursor: pointer; position: relative; overflow: hidden;
+    transition: transform .16s, border-color .16s, box-shadow .16s;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .card:hover { transform: translateY(-3px); border-color: var(--border-strong); box-shadow: 0 14px 34px rgba(0, 0, 0, .35); }
+  .card h3 { font-size: 14.5px; margin: 10px 0 5px; }
+  .card p { font-size: 12.5px; color: var(--muted); margin: 0; }
+  .card-icon {
+    width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center;
+    background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border-strong);
+  }
+  .card-icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  .tile {
+    aspect-ratio: 16 / 10; border-radius: var(--radius); overflow: hidden; position: relative;
+    border: 1px solid var(--border); cursor: pointer;
+    background: linear-gradient(140deg, #241638, #120b20);
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 12px;
+  }
+  [data-theme="light"] .tile { background: linear-gradient(140deg, #ece3fb, #fff); }
+  .tile::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(120px 90px at 20% 15%, rgba(169, 112, 255, .35), transparent 70%);
+  }
+  .tile .play {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 46px; height: 46px; border-radius: 50%; background: rgba(0, 0, 0, .45); border: 1px solid rgba(255,255,255,.25);
+    display: grid; place-items: center; color: #fff; backdrop-filter: blur(6px);
+  }
+  .tile .play svg { width: 20px; height: 20px; fill: #fff; }
+  .tile .meta { position: relative; z-index: 1; }
+  .tile .meta b { font-size: 13.5px; display: block; }
+  .tile .meta span { font-size: 11.5px; color: var(--muted); }
+  .tile .tag { position: absolute; top: 10px; right: 10px; font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 8px; background: rgba(0,0,0,.5); color: #fff; backdrop-filter: blur(6px); }
+
+  .row-list { display: flex; flex-direction: column; gap: 10px; }
+  .row-item {
+    display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  }
+  .row-item .ri-icon { width: 38px; height: 38px; border-radius: 11px; flex: none; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+  .row-item .ri-icon svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .row-item .ri-text { flex: 1; min-width: 0; }
+  .row-item .ri-text b { display: block; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row-item .ri-text span { font-size: 12px; color: var(--muted); }
+  .pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+  .pill.ok { background: rgba(56, 224, 165, .12); color: var(--ok); }
+
+  /* Browser view */
+  .browser-shell { border: 1px solid var(--border); border-radius: 18px; overflow: hidden; background: var(--surface); }
+  .browser-bar { display: flex; gap: 8px; padding: 10px; border-bottom: 1px solid var(--border); align-items: center; }
+  .browser-bar input { flex: 1; height: 40px; border-radius: 11px; border: 1px solid var(--border); background: var(--bg-2); padding: 0 12px; outline: none; font-size: 13.5px; }
+  .browser-frame-wrap { position: relative; height: 56vh; min-height: 320px; background: #0b0714; display: grid; place-items: center; }
+  .browser-frame-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .browser-note { text-align: center; color: var(--muted); font-size: 12.5px; padding: 18px; max-width: 420px; z-index: 0; }
+  .browser-note b { color: var(--text); display: block; margin-bottom: 6px; font-size: 14px; }
+
+  /* Settings */
+  .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 4px; border-bottom: 1px solid var(--border); }
+  .setting-row:last-child { border-bottom: 0; }
+  .setting-row b { font-size: 14px; display: block; }
+  .setting-row span { font-size: 12.5px; color: var(--muted); }
+  .switch { width: 46px; height: 27px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid var(--border); position: relative; cursor: pointer; flex: none; transition: background .18s; }
+  .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 21px; height: 21px; border-radius: 50%; background: #fff; transition: transform .18s; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+  .switch[aria-checked="true"] { background: var(--accent); border-color: transparent; }
+  .switch[aria-checked="true"]::after { transform: translateX(19px); }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 6px 16px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+  .chip { font-size: 12.5px; font-weight: 600; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); cursor: pointer; }
+  .chip.active { background: var(--accent-soft); border-color: var(--border-strong); color: var(--accent); }
+
+  .ai-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .ai-tile { padding: 13px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 9px; cursor: pointer; transition: border-color .15s, transform .12s; }
+  .ai-tile:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+  .ai-tile i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; box-shadow: 0 0 10px var(--accent); }
+  .ai-tile small { margin-left: auto; font-weight: 500; color: var(--muted); font-size: 10.5px; }
+
+  .empty { text-align: center; color: var(--muted); padding: 34px 16px; font-size: 13.5px; }
+  .empty b { display: block; color: var(--text); font-size: 15px; margin-bottom: 4px; }
+
+  /* ---------- Bottom nav ---------- */
+  .bottom-nav {
+    position: absolute; left: 0; right: 0; bottom: 0; height: var(--nav-h);
+    display: none; align-items: stretch; justify-content: space-around;
+    background: rgba(12, 9, 20, .92); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid var(--border); padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    z-index: 30;
+  }
+  [data-theme="light"] .bottom-nav { background: rgba(255, 255, 255, .94); }
+  .bn-item {
+    flex: 1; border: 0; background: transparent; cursor: pointer; border-radius: 12px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    color: var(--muted); font-size: 10.5px; font-weight: 600; padding: 4px 2px;
+  }
+  .bn-item svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .bn-item.active { color: var(--accent); }
+
+  /* ---------- Drawer (mobile) ---------- */
+  .scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, .55); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 39; }
+  .scrim.show { opacity: 1; pointer-events: auto; }
+
+  /* ---------- Sheet ("আরও") ---------- */
+  .sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+    background: var(--bg-2); border-top-left-radius: 22px; border-top-right-radius: 22px;
+    border-top: 1px solid var(--border-strong);
+    transform: translateY(105%); transition: transform .26s cubic-bezier(.2, .8, .2, 1);
+    padding: 8px 14px calc(18px + env(safe-area-inset-bottom));
+    max-height: 78vh; overflow-y: auto; box-shadow: 0 -20px 50px rgba(0, 0, 0, .55);
+  }
+  .sheet.open { transform: translateY(0); }
+  .sheet-grip { width: 40px; height: 4px; border-radius: 99px; background: rgba(255,255,255,.22); margin: 6px auto 12px; }
+  .sheet h3 { margin: 0 6px 8px; font-size: 15px; }
+  .sheet .menu-item { padding: 12px; }
+
+  /* Toast */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(var(--nav-h) + 18px); transform: translate(-50%, 20px);
+    background: #1b1330; color: #fff; border: 1px solid var(--border-strong); border-radius: 12px;
+    padding: 10px 16px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none;
+    transition: opacity .2s, transform .2s; z-index: 60; box-shadow: var(--shadow); max-width: 88vw; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar {
+      position: fixed; top: 0; bottom: 0; left: 0; width: min(84vw, 300px); z-index: 40;
+      transform: translateX(-105%); transition: transform .26s cubic-bezier(.2, .8, .2, 1); border-right: 1px solid var(--border-strong);
+    }
+    .sidebar.open { transform: translateX(0); }
+    .menu-toggle { display: grid; }
+    .bottom-nav { display: flex; }
+    .content { padding: 16px 14px calc(var(--nav-h) + 30px); }
+  }
+  @media (max-width: 520px) {
+    .brand-sub { display: none; }
+    .hero { padding: 20px 16px; border-radius: 20px; }
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid.wide { grid-template-columns: 1fr; }
+    .card { padding: 13px; }
+    .card h3 { font-size: 13.5px; }
+    .topbar { padding: 10px 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="scrim" id="scrim"></div>
+
+<div class="app">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar" aria-label="প্রধান মেনু">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">RJ</div>
+      <div>
+        <div class="brand-name">RJ<span>Flix</span> Studio</div>
+        <div class="brand-sub">4K ভিডিও স্ট্রিমিং, সেফ ব্রাউজার ও<br>১০০+ AI হাব</div>
+      </div>
+    </div>
+
+    <div class="side-section-title">মূল</div>
+    <nav class="menu" id="menu-primary"></nav>
+
+    <div class="side-section-title">টুলস</div>
+    <nav class="menu" id="menu-tools"></nav>
+
+    <div class="sidebar-foot">
+      <div class="storage-card">
+        <b>ভল্ট স্ট্যাটাস</b>
+        <div style="display:flex;justify-content:space-between;margin-top:4px;"><span>ডাউনলোড</span><span>38% · 4.2 GB</span></div>
+        <div class="bar"><i></i></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main-col">
+    <header class="topbar">
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="মেনু খুলুন">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        <input id="globalSearch" type="search" placeholder="টুল, ভিডিও বা ফিচার খুঁজুন…" autocomplete="off" aria-label="খুঁজুন" />
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="থিম বদলান" title="থিম বদলান">
+          <svg viewBox="0 0 24 24" id="themeIcon"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+        <button class="icon-btn dot" id="notifBtn" aria-label="নোটিফিকেশন" title="নোটিফিকেশন">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
+        </button>
+        <button class="icon-btn" id="gridBtn" aria-label="গ্রিড ভিউ" title="গ্রিড ভিউ">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        </button>
+        <button class="avatar" id="profileBtn" aria-label="প্রোফাইল">RJ</button>
+      </div>
+    </header>
+
+    <main class="content" id="content">
+      <!-- ===== হোম ===== -->
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <span class="hero-kicker">● RJFlix Studio · Ultimate Video Downloader</span>
+          <h1>ডাউনলোড করুন যেকোনো ভিডিও, <em>বিজ্ঞাপন ছাড়া</em>।</h1>
+          <p>4K HDR ভিডিও, শর্টস, মিউজিক ও ৩২০kbps MP3 — সেফ ব্রাউজার, বিল্ট-ইন ডাউনলোডার এবং ১০০+ AI টুল এক অ্যাপেই।</p>
+          <div class="btn-row">
+            <button class="btn primary" data-go="downloads">
+              <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>
+              ডাউনলোড শুরু করুন
+            </button>
+            <button class="btn" data-go="browser">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+              সেফ ব্রাউজার খুলুন
+            </button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><b>4K</b><span>HDR স্ট্রিমিং</span></div>
+            <div class="stat"><b>320k</b><span>MP3 অডিও</span></div>
+            <div class="stat"><b>100+</b><span>AI টুল</span></div>
+            <div class="stat"><b>0</b><span>বিজ্ঞাপন</span></div>
+          </div>
+        </div>
+
+        <div class="section-head"><h2>দ্রুত অ্যাক্সেস</h2><button class="link" data-go="ai">সব দেখুন →</button></div>
+        <div class="grid" id="homeQuick"></div>
+
+        <div class="section-head"><h2>ট্রেন্ডিং শর্টস</h2><button class="link" data-go="shorts">সব শর্টস →</button></div>
+        <div class="grid wide" id="homeShorts"></div>
+      </section>
+
+      <!-- ===== শর্টস ===== -->
+      <section class="view" id="view-shorts">
+        <div class="section-head"><h2>শর্টস ফিড</h2><span class="pill">অটো-প্লে · ডাউনলোডযোগ্য</span></div>
+        <div class="grid wide" id="shortsGrid"></div>
+      </section>
+
+      <!-- ===== ব্রাউজার ===== -->
+      <section class="view" id="view-browser">
+        <div class="section-head"><h2>সেফ ব্রাউজার</h2><span class="pill ok">AdGuard DNS সক্রিয়</span></div>
+        <div class="browser-shell">
+          <form class="browser-bar" id="browserForm">
+            <button class="icon-btn" type="button" id="browserBack" aria-label="পিছনে">
+              <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <input id="browserUrl" inputmode="url" placeholder="https://… লিখুন বা সার্চ করুন" aria-label="ঠিকানা" />
+            <button class="icon-btn" type="submit" aria-label="যান">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg>
+            </button>
+          </form>
+          <div class="browser-frame-wrap">
+            <div class="browser-note" id="browserNote">
+              <b>নিরাপদে ব্রাউজ করুন</b>
+              ঠিকানা লিখে Enter চাপুন। অনেক সাইট নিরাপত্তার কারণে iframe-এ খোলে না — সেক্ষেত্রে লিংকটি কপি করুন অথবা সিস্টেম ব্রাউজারে খুলুন।<br><br>
+              <span class="pill">HTTP ব্লক · ট্র্যাকার ব্লক · DNS ফিল্টার</span>
+            </div>
+            <iframe id="browserFrame" title="RJFlix সেফ ব্রাউজার" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-presentation"></iframe>
+          </div>
+        </div>
+        <div class="section-head"><h2>দ্রুত লিংক</h2></div>
+        <div class="chip-row" id="browserShortcuts"></div>
+      </section>
+
+      <!-- ===== আমার ফাইল ===== -->
+      <section class="view" id="view-files">
+        <div class="section-head"><h2>আমার ফাইল</h2><span class="pill">ভল্ট এনক্রিপ্টেড</span></div>
+        <div class="chip-row" id="fileFilters"></div>
+        <div class="row-list" id="filesList"></div>
+      </section>
+
+      <!-- ===== সেটিংস ===== -->
+      <section class="view" id="view-settings">
+        <div class="section-head"><h2>সেটিংস</h2></div>
+        <div class="panel" id="settingsPanel"></div>
+        <div class="section-head"><h2>থিম ও অ্যাকসেন্ট</h2></div>
+        <div class="panel" style="padding:16px;">
+          <div class="chip-row" id="accentRow" style="margin:0;"></div>
+        </div>
+      </section>
+
+      <!-- ===== ডাউনলোড ===== -->
+      <section class="view" id="view-downloads">
+        <div class="section-head"><h2>ডাউনলোড</h2><span class="pill" id="dlCount">0 সক্রিয়</span></div>
+        <div class="row-list" id="downloadsList"></div>
+      </section>
+
+      <!-- ===== AI হাব ===== -->
+      <section class="view" id="view-ai">
+        <div class="section-head"><h2>AI হাব</h2><span class="pill">১০০+ টুল</span></div>
+        <div class="chip-row" id="aiFilters"></div>
+        <div class="ai-grid" id="aiGrid"></div>
+      </section>
+
+      <!-- ===== মিডিয়া ও নেটওয়ার্ক স্টুডিও ===== -->
+      <section class="view" id="view-studio">
+        <div class="section-head"><h2>মিডিয়া ও নেটওয়ার্ক স্টুডিও</h2></div>
+        <div class="grid" id="studioGrid"></div>
+      </section>
+
+      <!-- ===== অনুবাদ ও OCR হাব ===== -->
+      <section class="view" id="view-translate">
+        <div class="section-head"><h2>অনুবাদ ও OCR হাব</h2></div>
+        <div class="grid" id="translateGrid"></div>
+      </section>
+
+      <!-- ===== GitHub AI এক্সপ্লোরার ===== -->
+      <section class="view" id="view-github">
+        <div class="section-head"><h2>GitHub AI এক্সপ্লোরার</h2><span class="pill">লাইভ রিপো</span></div>
+        <div class="row-list" id="githubList"></div>
+      </section>
+
+      <!-- ===== মিউজিক ===== -->
+      <section class="view" id="view-music">
+        <div class="section-head"><h2>মিউজিক</h2><span class="pill ok">ব্যাকগ্রাউন্ড প্লে</span></div>
+        <div class="grid" id="musicGrid"></div>
+      </section>
+
+      <!-- ===== QR স্ক্যান ===== -->
+      <section class="view" id="view-qr">
+        <div class="section-head"><h2>QR স্ক্যান</h2><span class="pill">ক্যামেরা · গ্যালারি</span></div>
+        <div class="row-list" id="qrList"></div>
+      </section>
+
+      <!-- ===== সেফ সার্চ ===== -->
+      <section class="view" id="view-safesearch">
+        <div class="section-head"><h2>সেফ সার্চ</h2><span class="pill ok">AdGuard DNS</span></div>
+        <div class="panel" id="safeSearchInfo" style="padding:18px;"></div>
+      </section>
+    </main>
+
+    <!-- ===== Bottom nav ===== -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="দ্রুত নেভিগেশন"></nav>
+  </div>
+</div>
+
+<!-- ===== More sheet ===== -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="আরও মেনু">
+  <div class="sheet-grip"></div>
+  <h3>সব মেনু</h3>
+  <nav class="menu" id="menu-sheet"></nav>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  /* ---------------- Icons ---------------- */
+  const I = {
+    home: '<path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-7h6v7"/>',
+    shorts: '<rect x="6" y="3" width="12" height="18" rx="3"/><path d="m10.5 9.5 4 2.5-4 2.5z"/>',
+    browser: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    files: '<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+    download: '<path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/>',
+    sparkle: '<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="m19 16 .7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7z"/>',
+    wrench: '<path d="M14.7 6.3a4 4 0 0 0 5 5L21 12l-9 9-3-3 9-9z"/><path d="M14.7 6.3 11 2 9 4l3 3z"/>',
+    translate: '<path d="M4 5h7M7.5 3v2M5 9c1.5 2.5 4 4.5 6 5.2M10 5c-.5 3-3 6.5-6 8"/><path d="m13 20 4-10 4 10M14.5 16.5h5"/>',
+    code: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+    music: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+    qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/>',
+    shield: '<path d="M12 3 4 6v6c0 4.5 3.4 7.8 8 9 4.6-1.2 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+    play: '<path d="M7 5v14l12-7z" fill="currentColor" stroke="none"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/>',
+    more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+    link: '<path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/>',
+    cut: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8.5 20 20M8.5 15.5 20 4"/>',
+    cloud: '<path d="M7 18a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.6 1.6A3.8 3.8 0 0 1 17.5 18z"/>',
+    image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 20"/>',
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    film: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/>'
+  };
+  const svg = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[k] || I.sparkle}</svg>`;
+
+  /* ---------------- Menu definition (আপনার স্ক্রিনশট অনুযায়ী) ---------------- */
+  const MENU = [
+    { id: "home",       label: "হোম",                         icon: "home",      group: "primary" },
+    { id: "shorts",     label: "শর্টস",                       icon: "shorts",    group: "primary" },
+    { id: "browser",    label: "ব্রাউজার",                     icon: "browser",   group: "primary" },
+    { id: "files",      label: "আমার ফাইল",                   icon: "files",     group: "primary" },
+    { id: "settings",   label: "সেটিংস",                      icon: "settings",  group: "primary" },
+    { id: "downloads",  label: "ডাউনলোড",                      icon: "download",  group: "tools" },
+    { id: "ai",         label: "AI হাব",                       icon: "sparkle",   group: "tools", badge: "১০০+" },
+    { id: "studio",     label: "মিডিয়া ও নেটওয়ার্ক স্টুডিও",   icon: "wrench",    group: "tools" },
+    { id: "translate",  label: "অনুবাদ ও OCR হাব",             icon: "translate", group: "tools" },
+    { id: "github",     label: "GitHub AI এক্সপ্লোরার",        icon: "code",      group: "tools" },
+    { id: "music",      label: "মিউজিক",                       icon: "music",     group: "tools" },
+    { id: "qr",         label: "QR স্ক্যান",                   icon: "qr",        group: "tools" },
+    { id: "safesearch", label: "সেফ সার্চ",                    icon: "shield",    group: "tools" }
+  ];
+  const BOTTOM = ["home", "shorts", "browser", "files", "settings"];
+
+  /* ---------------- Data ---------------- */
+  const QUICK = [
+    { id: "downloads", title: "ভিডিও ডাউনলোডার", desc: "4K · 1080p · 60fps · MP3", icon: "download" },
+    { id: "ai",        title: "AI হাব",           desc: "১০০+ ফ্রি AI টুল",         icon: "sparkle" },
+    { id: "browser",   title: "সেফ ব্রাউজার",      desc: "ট্র্যাকার ও বিজ্ঞাপন ব্লক",  icon: "browser" },
+    { id: "studio",    title: "মিডিয়া স্টুডিও",   desc: "ট্রিম · কনভার্ট · কমপ্রেস",  icon: "wrench" },
+    { id: "translate", title: "অনুবাদ ও OCR",     desc: "৫০+ ভাষা · টেক্সট স্ক্যান",  icon: "translate" },
+    { id: "music",     title: "মিউজিক ও podcast", desc: "ব্যাকগ্রাউন্ড প্লে · 320k",  icon: "music" },
+    { id: "qr",        title: "QR স্ক্যানার",     desc: "ক্যামেরা · গ্যালারি · জেনারেট", icon: "qr" },
+    { id: "github",    title: "GitHub AI",        desc: "ট্রেন্ডিং রিপো ও টুল",       icon: "code" },
+    { id: "files",     title: "আমার ফাইল",        desc: "ভল্ট · PIN লক · ব্যাকআপ",   icon: "files" },
+    { id: "safesearch",title: "সেফ সার্চ",        desc: "AdGuard DNS ফিল্টার",       icon: "shield" }
+  ];
+
+  const SHORTS = [
+    { t: "টপ ৫ AI টুল ২০২৬", s: "১.২M ভিউ", tag: "AI", d: "0:42" },
+    { t: "৪K ভিডিও ফ্রিতে ডাউনলোড", s: "৮৯০K ভিউ", tag: "4K", d: "0:58" },
+    { t: "ফোনের স্টোরেজ বাড়ানোর ট্রিক", s: "৫৪০K ভিউ", tag: "টিপস", d: "0:35" },
+    { t: "MP3 বানানোর সহজ পদ্ধতি", s: "৪১২K ভিউ", tag: "অডিও", d: "1:04" },
+    { t: "QR স্ক্যানের ঝুঁকি এড়ান", s: "৩২০K ভিউ", tag: "সিকিউরিটি", d: "0:47" },
+    { t: "নিরাপদ ব্রাউজিং গাইড", s: "২৭৫K ভিউ", tag: "সেফ", d: "0:51" }
+  ];
+
+  const AI_CATS = ["সব", "লেখা", "ইমেজ", "ভিডিও", "অডিও", "কোড", "উৎপাদনশীলতা"];
+  const AI_TOOLS = [
+    ["চ্যাট অ্যাসিস্ট্যান্ট", "লেখা"], ["ব্লগ রাইটার", "লেখা"], ["সোশ্যাল ক্যাপশন", "লেখা"], ["ইমেইল রাইটার", "লেখা"],
+    ["রিজিউম রাইটার", "লেখা"], ["ট্রান্সলেটর", "লেখা"], ["সারাংশকারী", "লেখা"], ["টাইটেল জেনারেটর", "লেখা"],
+    ["বিজ্ঞাপন কপি", "লেখা"], ["পোস্ট আইডিয়া", "লেখা"], ["প্রম্পট রাইটার", "লেখা"], ["গ্রামার ফিক্সার", "লেখা"],
+    ["টেক্সট টু ইমেজ", "ইমেজ"], ["লোগো মেকার", "ইমেজ"], ["ব্যানার জেনারেটর", "ইমেজ"], ["ইমেজ এনহ্যান্সার", "ইমেজ"],
+    ["বৈশাখী রিমুভার", "ইমেজ"], ["ব্যাকগ্রাউন্ড রিমুভার", "ইমেজ"], ["পাসপোর্ট ফটো", "ইমেজ"], ["প্রোডাক্ট ফটো", "ইমেজ"],
+    ["অ্যাভাটার মেকার", "ইমেজ"], ["কার্টুন ফিল্টার", "ইমেজ"], ["ফটো রিস্টোর", "ইমেজ"], ["কলাজ মেকার", "ইমেজ"],
+    ["টেক্সট টু ভিডিও", "ভিডিও"], ["সাবটাইটেল জেনারেটর", "ভিডিও"], ["ভিডিও ট্রিমার", "ভিডিও"], ["ভিডিও কমপ্রেসার", "ভিডিও"],
+    ["স্ক্রিপ্ট রাইটার", "ভিডিও"], ["থাম্বনেইল মেকার", "ভিডিও"], ["ভয়েসওভার স্ক্রিপ্ট", "ভিডিও"], ["স্লাইডশো মেকার", "ভিডিও"],
+    ["টেক্সট টু স্পিচ", "অডিও"], ["স্পিচ টু টেক্সট", "অডিও"], ["নয়েজ রিমুভার", "অডিও"], ["বিট মেকার", "অডিও"],
+    ["ভোকাল ক্লোন", "অডিও"], ["MP3 কনভার্টার", "অডিও"], ["পডকাস্ট এডিটর", "অডিও"], ["মিউজিক জেনারেটর", "অডিও"],
+    ["কোড জেনারেটর", "কোড"], ["বাগ ফিক্সার", "কোড"], ["কোড এক্সপ্লেইনার", "কোড"], ["রেজেক্স হেল্পার", "কোড"],
+    ["SQL হেল্পার", "কোড"], ["API টেস্টার", "কোড"], ["রিফ্যাক্টর", "কোড"], ["ইউনিট টেস্ট রাইটার", "কোড"],
+    ["টু-ডু প্ল্যানার", "উৎপাদনশীলতা"], ["নোট সামারাইজ", "উৎপাদনশীলতা"], ["মিটিং নোট", "উৎপাদনশীলতা"], ["টাইম ব্লক", "উৎপাদনশীলতা"],
+    ["ফ্ল্যাশকার্ড মেকার", "উৎপাদনশীলতা"], ["কুইজ জেনারেটর", "উৎপাদনশীলতা"], ["ডায়েট প্ল্যানার", "উৎপাদনশীলতা"], ["ট্রাভেল প্ল্যান", "উৎপাদনশীলতা"],
+    ["OCR রিডার", "উৎপাদনশীলতা"], ["PDF সামারাইজ", "উৎপাদনশীলতা"], ["ডকুমেন্ট ট্রান্সলেট", "উৎপাদনশীলতা"], ["হ্যান্ডরাইটিং টু টেক্সট", "উৎপাদনশীলতা"],
+    ["ইনস্টাগ্রাম ক্যাপশন", "লেখা"], ["ইউটিউব স্ক্রিপ্ট", "লেখা"], ["স্টোরি আইডিয়া", "লেখা"], ["প্রোডাক্ট ডেসক্রিপশন", "লেখা"],
+    ["ফ্রিল্যান্স প্রোপোজাল", "লেখা"], ["ইনভয়েস নোট", "লেখা"], ["ছড়া ও গান", "লেখা"], ["গল্প লেখক", "লেখা"],
+    ["ফ্লায়ার ডিজাইন", "ইমেজ"], ["পোস্টার মেকার", "ইমেজ"], ["ম্যাগাজিন কভার", "ইমেজ"], ["ইনফোগ্রাফিক", "ইমেজ"],
+    ["মিম মেকার", "ইমেজ"], ["পিক্সেল আরট", "ইমেজ"], ["কালার প্যালেট", "ইমেজ"], ["ফন্ট পেয়ারিং", "ইমেজ"],
+    ["রিলস এডিটর", "ভিডিও"], ["শর্টস ডাউনলোডার", "ভিডিও"], ["লাইভ স্ট্রিম হেল্পার", "ভিডিও"], ["ভিডিও টু GIF", "ভিডিও"],
+    ["স্পিড র‍্যাম্পার", "ভিডিও"], ["ভয়েস ক্লিনার", "অডিও"], ["বাংলা TTS", "অডিও"], ["সাউন্ডবোর্ড", "অডিও"],
+    ["রিংটোন মেকার", "অডিও"], ["পডকাস্ট হোস্ট", "অডিও"], ["অডিও ট্রিমার", "অডিও"], ["ইকুয়ালাইজার", "অডিও"],
+    ["HTML প্লেব্যাক", "কোড"], ["CSS হেল্পার", "কোড"], ["জেভাস্ক্রিপ্ট হেল্পার", "কোড"], ["পাইথন হেল্পার", "কোড"],
+    ["কোটেশন মেকার", "উৎপাদনশীলতা"], ["পাসওয়ার্ড জেনারেটর", "উৎপাদনশীলতা"], ["QR জেনারেটর", "উৎপাদনশীলতা"], ["বারকোড জেনারেটর", "উৎপাদনশীলতা"],
+    ["ইউনিট কনভার্টার", "উৎপাদনশীলতা"], ["কর ক্যালকুলেটর", "উৎপাদনশীলতা"], ["লোন ক্যালকুলেটর", "উৎপাদনশীলতা"], ["বয়স ক্যালকুলেটর", "উৎপাদনশীলতা"]
+  ];
+
+  const STUDIO = [
+    { t: "ভিডিও ট্রিমার",   d: "ফ্রেম-একুরেট কাট · হার্ডওয়্যার এনকোড", icon: "cut" },
+    { t: "ভিডিও → MP3",     d: "৩২০kbps পর্যন্ত অডিও এক্সট্র্যাক্ট",      icon: "music" },
+    { t: "ভিডিও কমপ্রেসার", d: "সাইজ কমান, কোয়ালিটি রাখুন",           icon: "film" },
+    { t: "ফরম্যাট কনভার্টার", d: "MP4 · MKV · WebM · MOV · AVI",         icon: "film" },
+    { t: "নেটওয়ার্ক স্পিড টেস্ট", d: "ডাউনলোড · আপলোড · পিং · জিটার",   icon: "globe" },
+    { t: "DNS ও ট্র্যাকার চেক", d: "AdGuard · WARP · লিক টেস্ট",         icon: "shield" },
+    { t: "থাম্বনেইল এক্সট্র্যাক্ট", d: "HD কভার সেভ করুন",                icon: "image" },
+    { t: "বাল্ক ডাউনলোডার", d: "একাধিক লিংক একসাথে কিউ করুন",          icon: "download" }
+  ];
+
+  const TRANSLATE = [
+    { t: "টেক্সট অনুবাদ", d: "৫০+ ভাষা · অফলাইন মডেল সাপোর্ট", icon: "translate" },
+    { t: "ইমেজ থেকে টেক্সট (OCR)", d: "বাংলা · ইংরেজি · হিন্দি", icon: "image" },
+    { t: "হ্যান্ডরাইটিং OCR", d: "হাতে লেখা স্ক্যান করুন", icon: "files" },
+    { t: "ভয়েস অনুবাদ", d: "কথা বলুন, অনুবাদ শুনুন", icon: "mic" },
+    { t: "সাবটাইটেল অনুবাদ", d: "SRT / VTT ফাইল অনুবাদ", icon: "film" },
+    { t: "ক্যামেরা অনুবাদ", d: "লাইভ ক্যামেরায় টেক্সট পড়ুন", icon: "browser" }
+  ];
+
+  const GITHUB = [
+    { n: "yt-dlp/yt-dlp", d: "ভিডিও ডাউনলোডের সবচেয়ে জনপ্রিয় ওপেন-সোর্স ইঞ্জিন", tag: "Python · 85k★" },
+    { n: "2noise/ChatTTS", d: "বাংলা-সহ বহুভাষিক ভয়েস ক্লোনিং", tag: "Python · 35k★" },
+    { n: "comfyanonymous/ComfyUI", d: "নোড-ভিত্তিক ইমেজ/ভিডিও জেনারেশন", tag: "Python · 70k★" },
+    { n: "huggingface/transformers", d: "অফলাইন AI মডেল রানটাইম", tag: "Python · 140k★" },
+    { n: "ollama/ollama", d: "লোকাল LLM চালানোর সহজ টুল", tag: "Go · 120k★" },
+    { n: "nomic-ai/gpt4all", d: "অফলাইন চ্যাট অ্যাসিস্ট্যান্ট", tag: "C++ · 70k★" }
+  ];
+
+  const MUSIC = [
+    { t: "চিল লো-ফাই মিক্স", s: "১ ঘণ্টা · ৩২ ট্র্যাক", icon: "music" },
+    { t: "বাংলা ক্লাসিক", s: "পুরনো দিনের গান", icon: "music" },
+    { t: "ফোকাস প্লেলিস্ট", s: "পড়াশোনা ও কাজের জন্য", icon: "music" },
+    { t: "ঘুমের সাউন্ড", s: "রেইন · ব্রাউন নয়েজ", icon: "cloud" },
+    { t: "ওয়ার্কআউট বিট", s: "হাই এনার্জি", icon: "music" },
+    { t: "পডকাস্ট: টেক বাংলা", s: "সাপ্তাহিক এপিসোড", icon: "mic" }
+  ];
+
+  const BROWSER_SHORTCUTS = ["youtube.com", "facebook.com", "wikipedia.org", "github.com", "mp3.youtube.com"];
+
+  const FILES = [
+    { n: "4K ডেমো ক্লিপ.mp4", s: "128 MB · 4K HDR · আজ", tag: "ভিডিও", locked: false },
+    { n: "টপ ৫ AI টুল.mp4", s: "52 MB · 1080p · গতকাল", tag: "ভিডিও", locked: false },
+    { n: "চিল মিক্স.mp3", s: "18 MB · 320kbps · ৩ দিন আগে", tag: "অডিও", locked: false },
+    { n: "ব্যক্তিগত ভিডিও.mp4", s: "84 MB · ভল্টে লক করা", tag: "ভিডিও", locked: true },
+    { n: "পাসপোর্ট স্ক্যান.pdf", s: "1.2 MB · OCR সম্পন্ন", tag: "ডকুমেন্ট", locked: false }
+  ];
+
+  const DOWNLOADS = [
+    { n: "4K HDR ফিল্ম ট্রেইলার", s: "42% · 18 MB/s · 1 মিনিট বাকি", tag: "চলছে", icon: "download" },
+    { n: "চিল মিক্স.mp3", s: "সম্পন্ন · 320kbps · 18 MB", tag: "সম্পন্ন", icon: "music" },
+    { n: "টপ ৫ AI টুল.mp4", s: "৬৫% · 12 MB/s", tag: "চলছে", icon: "download" }
+  ];
+
+  const SETTINGS = [
+    { k: "adblock",   t: "বিজ্ঞাপন ব্লক (AdGuard DNS)", d: "ব্রাউজার ও প্লেয়ারে ট্র্যাকার ব্লক করুন", on: true },
+    { k: "warp",      t: "Cloudflare WARP",             d: "এনক্রিপ্টেড DNS ও প্রাইভেসি টানেল", on: true },
+    { k: "autoplay",  t: "অটো-প্লে ভিডিও",              d: "শর্টস ও ফিডে স্বয়ংক্রিয় প্লেব্যাক", on: true },
+    { k: "hqdl",      t: "সর্বোচ্চ কোয়ালিটি ডাউনলোড",   d: "সবসময় 4K/HDR প্রেফার করুন", on: true },
+    { k: "dataSaver", t: "ডেটা সেভার",                  d: "মোবাইল ডেটায় 720p-এ সীমিত করুন", on: false },
+    { k: "pinVault",  t: "PIN ভল্ট",                     d: "ডাউনলোড ও হিস্ট্রি PIN দিয়ে লক করুন", on: false },
+    { k: "notif",     t: "ডাউনলোড নোটিফিকেশন",          d: "সম্পন্ন হলে জানান", on: true },
+    { k: "bgplay",    t: "ব্যাকগ্রাউন্ড প্লে",           d: "স্ক্রিন বন্ধ থাকলেও চালিয়ে যান", on: true }
+  ];
+
+  const ACCENTS = [
+    ["#a970ff", "ভায়োলেট"], ["#38e0a5", "মিন্ট"], ["#ff5c7a", "রোজ"],
+    ["#ffb020", "অ্যাম্বার"], ["#4ea8ff", "স্কাই"], ["#ff7a45", "কমলা"]
+  ];
+
+  /* ---------------- State ---------------- */
+  const state = {
+    view: "home",
+    theme: localStorage.getItem("rjf-theme") || "dark",
+    accent: localStorage.getItem("rjf-accent") || "#a970ff",
+    settings: Object.fromEntries(SETTINGS.map(s => [s.k, s.on])),
+    aiFilter: "সব",
+    fileFilter: "সব"
+  };
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  /* ---------------- Toast ---------------- */
+  let toastTimer;
+  const toast = (msg) => {
+    const el = $("#toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+  };
+
+  /* ---------------- Render menus ---------------- */
+  function menuHTML(items) {
+    return items.map(m => `
+      <button class="menu-item${state.view === m.id ? " active" : ""}" data-go="${m.id}">
+        <span class="mi-icon">${svg(m.icon)}</span>
+        <span>${esc(m.label)}</span>
+        ${m.badge ? `<span class="mi-badge">${m.badge}</span>` : ""}
+      </button>`).join("");
+  }
+  function renderMenus() {
+    $("#menu-primary").innerHTML = menuHTML(MENU.filter(m => m.group === "primary"));
+    $("#menu-tools").innerHTML = menuHTML(MENU.filter(m => m.group === "tools"));
+    $("#menu-sheet").innerHTML = menuHTML(MENU);
+    $("#bottomNav").innerHTML = BOTTOM.map(id => {
+      const m = MENU.find(x => x.id === id);
+      return `<button class="bn-item${state.view === id ? " active" : ""}" data-go="${id}">${svg(m.icon)}<span>${esc(m.label)}</span></button>`;
+    }).join("") + `<button class="bn-item" data-more="1">${svg("more")}<span>আরও</span></button>`;
+  }
+
+  /* ---------------- Render home ---------------- */
+  function renderHome() {
+    $("#homeQuick").innerHTML = QUICK.map(q => `
+      <button class="card" data-go="${q.id}" style="text-align:left;font:inherit;color:inherit;border:1px solid var(--border);">
+        <span class="card-icon">${svg(q.icon)}</span>
+        <h3>${esc(q.title)}</h3>
+        <p>${esc(q.desc)}</p>
+      </button>`).join("");
+
+    const shortsHTML = SHORTS.map(s => `
+      <div class="tile" data-go="shorts">
+        <span class="tag">${esc(s.tag)}</span>
+        <span class="play">${svg("play")}</span>
+        <div class="meta"><b>${esc(s.t)}</b><span>${esc(s.s)} · ${esc(s.d)}</span></div>
+      </div>`).join("");
+    $("#homeShorts").innerHTML = shortsHTML;
+    $("#shortsGrid").innerHTML = shortsHTML;
+  }
+
+  /* ---------------- Render AI Hub ---------------- */
+  function renderAI() {
+    $("#aiFilters").innerHTML = AI_CATS.map(c => `<button class="chip${state.aiFilter === c ? " active" : ""}" data-ai-cat="${c}">${esc(c)}</button>`).join("");
+    const list = AI_TOOLS.filter(([, cat]) => state.aiFilter === "সব" || cat === state.aiFilter);
+    $("#aiGrid").innerHTML = list.map(([name, cat]) => `<button class="ai-tile" data-ai="${esc(name)}"><i></i>${esc(name)}<small>${esc(cat)}</small></button>`).join("")
+      || `<div class="empty"><b>কিছু পাওয়া যায়নি</b>অন্য ক্যাটাগরি বেছে নিন।</div>`;
+  }
+
+  /* ---------------- Render other views ---------------- */
+  function renderOthers() {
+    $("#studioGrid").innerHTML = STUDIO.map(x => `
+      <button class="card" data-tool="${esc(x.t)}" style="text-align:left;font:inherit;color:inherit;">
+        <span class="card-icon">${svg(x.icon)}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p>
+      </button>`).join("");
+
+    $("#translateGrid").innerHTML = TRANSLATE.map(x => `
+      <button class="card" data-tool="${esc(x.t)}" style="text-align:left;font:inherit;color:inherit;">
+        <span class="card-icon">${svg(x.icon)}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p>
+      </button>`).join("");
+
+    $("#githubList").innerHTML = GITHUB.map(g => `
+      <a class="row-item" href="https://github.com/${esc(g.n)}" target="_blank" rel="noopener noreferrer" style="color:inherit;">
+        <span class="ri-icon">${svg("code")}</span>
+        <span class="ri-text"><b>${esc(g.n)}</b><span>${esc(g.d)}</span></span>
+        <span class="pill">${esc(g.tag)}</span>
+      </a>`).join("");
+
+    $("#musicGrid").innerHTML = MUSIC.map(m => `
+      <button class="card" data-tool="${esc(m.t)}" style="text-align:left;font:inherit;color:inherit;">
+        <span class="card-icon">${svg(m.icon)}</span><h3>${esc(m.t)}</h3><p>${esc(m.s)}</p>
+      </button>`).join("");
+
+    $("#qrList").innerHTML = [
+      { t: "ক্যামেরা দিয়ে স্ক্যান", d: "লাইভ ক্যামেরা খুলে QR/Barcode স্ক্যান করুন", icon: "qr", act: "cam" },
+      { t: "গ্যালারি থেকে ছবি", d: "ছবি সিলেক্ট করে QR পড়ুন", icon: "image", act: "gal" },
+      { t: "QR তৈরি করুন", d: "লিংক/টেক্সট থেকে QR জেনারেট করুন", icon: "link", act: "gen" }
+    ].map(x => `
+      <button class="row-item" data-qr="${x.act}" style="font:inherit;color:inherit;text-align:left;width:100%;cursor:pointer;">
+        <span class="ri-icon">${svg(x.icon)}</span>
+        <span class="ri-text"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></span>
+        <span class="pill">শুরু</span>
+      </button>`).join("");
+
+    $("#browserShortcuts").innerHTML = BROWSER_SHORTCUTS.map(s => `<button class="chip" data-browser-go="${esc(s)}">${esc(s)}</button>`).join("");
+
+    const filters = ["সব", "ভিডিও", "অডিও", "ডকুমেন্ট"];
+    $("#fileFilters").innerHTML = filters.map(f => `<button class="chip${state.fileFilter === f ? " active" : ""}" data-file-filter="${f}">${f}</button>`).join("");
+    const fl = FILES.filter(f => state.fileFilter === "সব" || f.tag === state.fileFilter);
+    $("#filesList").innerHTML = fl.map(f => `
+      <div class="row-item">
+        <span class="ri-icon">${svg(f.tag === "অডিও" ? "music" : f.tag === "ডকুমেন্ট" ? "files" : "film")}</span>
+        <span class="ri-text"><b>${esc(f.n)}</b><span>${esc(f.s)}</span></span>
+        <span class="pill${f.locked ? "" : " ok"}">${f.locked ? "লকড" : esc(f.tag)}</span>
+      </div>`).join("") || `<div class="empty"><b>কোনো ফাইল নেই</b>এই ক্যাটাগরিতে কিছু পাওয়া যায়নি।</div>`;
+
+    $("#downloadsList").innerHTML = DOWNLOADS.map(d => `
+      <div class="row-item">
+        <span class="ri-icon">${svg(d.icon)}</span>
+        <span class="ri-text"><b>${esc(d.n)}</b><span>${esc(d.s)}</span></span>
+        <span class="pill${d.tag === "সম্পন্ন" ? " ok" : ""}">${esc(d.tag)}</span>
+      </div>`).join("");
+    $("#dlCount").textContent = DOWNLOADS.filter(d => d.tag === "চলছে").length + " সক্রিয়";
+
+    $("#settingsPanel").innerHTML = SETTINGS.map(s => `
+      <div class="setting-row">
+        <div><b>${esc(s.t)}</b><span>${esc(s.d)}</span></div>
+        <button class="switch" role="switch" aria-checked="${!!state.settings[s.k]}" data-setting="${s.k}" aria-label="${esc(s.t)}"></button>
+      </div>`).join("");
+
+    $("#accentRow").innerHTML = ACCENTS.map(([c, n]) => `
+      <button class="chip${state.accent === c ? " active" : ""}" data-accent="${c}" style="display:inline-flex;align-items:center;gap:7px;">
+        <i style="width:14px;height:14px;border-radius:50%;background:${c};display:inline-block;"></i>${esc(n)}
+      </button>`).join("");
+
+    $("#safeSearchInfo").innerHTML = `
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+        <span class="card-icon">${svg("shield")}</span>
+        <div><b style="font-size:15px;">AdGuard DNS ফিল্টার সক্রিয়</b><div style="font-size:12.5px;color:var(--muted);">বিজ্ঞাপন, ট্র্যাকার ও ম্যালিশাস ডোমেইন ব্লক হচ্ছে</div></div>
+      </div>
+      <div class="row-list">
+        <div class="row-item"><span class="ri-text"><b>DNS সার্ভার</b><span>dns.adguard-dns.com · DoT/DoH</span></span><span class="pill ok">চালু</span></div>
+        <div class="row-item"><span class="ri-text"><b>ব্লক করা রিকোয়েস্ট (২৪ঘ)</b><span>১,২৪৮ ট্র্যাকার · ৩৮৬ বিজ্ঞাপন</span></span><span class="pill">সক্রিয়</span></div>
+        <div class="row-item"><span class="ri-text"><b>WARP টানেল</b><span>1.1.1.1 · WireGuard</span></span><span class="pill ok">সংযুক্ত</span></div>
+      </div>`;
+  }
+
+  /* ---------------- Navigation ---------------- */
+  const VIEWS = ["home", "shorts", "browser", "files", "settings", "downloads", "ai", "studio", "translate", "github", "music", "qr", "safesearch"];
+  function go(id, opts = {}) {
+    if (!VIEWS.includes(id)) id = "home";
+    state.view = id;
+    $$(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + id));
+    renderMenus();
+    $("#content").scrollTop = 0;
+    if (!opts.silent) history.replaceState(null, "", "#" + id);
+    closeDrawer();
+  }
+
+  function openDrawer() { $("#sidebar").classList.add("open"); $("#scrim").classList.add("show"); }
+  function closeDrawer() { $("#sidebar").classList.remove("open"); $("#scrim").classList.remove("show"); $("#sheet").classList.remove("open"); }
+
+  /* ---------------- Theme & accent ---------------- */
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    document.documentElement.style.setProperty("--accent", state.theme === "light" && state.accent === "#a970ff" ? "#7c3aed" : state.accent);
+    const ic = $("#themeIcon");
+    ic.innerHTML = state.theme === "dark"
+      ? '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>'
+      : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+    $('meta[name="theme-color"]').setAttribute("content", state.theme === "dark" ? "#0b0714" : "#f5f2fb");
+    localStorage.setItem("rjf-theme", state.theme);
+    localStorage.setItem("rjf-accent", state.accent);
+  }
+
+  /* ---------------- PWA ---------------- */
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
+
+  /* ---------------- Events (delegated) ---------------- */
+  document.addEventListener("click", (e) => {
+    const goBtn = e.target.closest("[data-go]");
+    if (goBtn) { go(goBtn.dataset.go); return; }
+    if (e.target.closest("[data-more]")) { $("#sheet").classList.add("open"); $("#scrim").classList.add("show"); return; }
+    if (e.target.closest("#scrim")) { closeDrawer(); return; }
+    if (e.target.closest("#menuToggle")) { openDrawer(); return; }
+
+    const themeBtn = e.target.closest("#themeToggle");
+    if (themeBtn) { state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); toast(state.theme === "dark" ? "ডার্ক থিম" : "লাইট থিম"); return; }
+
+    const notif = e.target.closest("#notifBtn");
+    if (notif) { toast("২টি নতুন নোটিফিকেশন: ডাউনলোড সম্পন্ন ও আপডেট"); return; }
+
+    const grid = e.target.closest("#gridBtn");
+    if (grid) { toast("গ্রিড ভিউ পছন্দ সেভ হয়েছে"); return; }
+
+    const prof = e.target.closest("#profileBtn");
+    if (prof) { go("settings"); toast("প্রোফাইল ও সেটিংস"); return; }
+
+    const chip = e.target.closest("[data-ai-cat]");
+    if (chip) { state.aiFilter = chip.dataset.aiCat; renderAI(); return; }
+
+    const ai = e.target.closest("[data-ai]");
+    if (ai) { toast("AI টুল: " + ai.dataset.ai + " — শীঘ্রই যুক্ত হবে"); return; }
+
+    const tool = e.target.closest("[data-tool]");
+    if (tool) { toast(tool.dataset.tool + " — টুলটি প্রস্তুত হচ্ছে"); return; }
+
+    const ff = e.target.closest("[data-file-filter]");
+    if (ff) { state.fileFilter = ff.dataset.fileFilter; renderOthers(); return; }
+
+    const bs = e.target.closest("[data-browser-go]");
+    if (bs) { openSite(bs.dataset.browserGo); return; }
+
+    const sw = e.target.closest("[data-setting]");
+    if (sw) {
+      const k = sw.dataset.setting;
+      state.settings[k] = !state.settings[k];
+      sw.setAttribute("aria-checked", String(state.settings[k]));
+      const label = SETTINGS.find(s => s.k === k).t;
+      toast(label + ": " + (state.settings[k] ? "চালু" : "বন্ধ"));
+      return;
+    }
+
+    const acc = e.target.closest("[data-accent]");
+    if (acc) {
+      state.accent = acc.dataset.accent;
+      applyTheme();
+      $$("[data-accent]").forEach(c => c.classList.toggle("active", c === acc));
+      toast("অ্যাকসেন্ট রঙ পরিবর্তিত হয়েছে");
+      return;
+    }
+
+    const qr = e.target.closest("[data-qr]");
+    if (qr) {
+      const a = qr.dataset.qr;
+      toast(a === "cam" ? "ক্যামেরা অনুমতি প্রয়োজন — WebView-এ ক্যামেরা সাপোর্ট সীমিত" : a === "gal" ? "গ্যালারি থেকে ছবি নির্বাচন করুন" : "QR জেনারেটর — লিংক ইনপুট দিন");
+      return;
+    }
+  });
+
+  /* ---------------- Search ---------------- */
+  $("#globalSearch").addEventListener("input", (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    if (!q) return;
+    const hit = MENU.find(m => m.label.toLowerCase().includes(q))
+      || QUICK.find(x => x.title.toLowerCase().includes(q))
+      || AI_TOOLS.find(([n]) => n.toLowerCase().includes(q));
+    const results = [
+      ...MENU.filter(m => m.label.toLowerCase().includes(q)).map(m => ({ label: m.label, view: m.id })),
+      ...AI_TOOLS.filter(([n]) => n.toLowerCase().includes(q)).slice(0, 6).map(([n]) => ({ label: "AI: " + n, view: "ai" }))
+    ];
+    if (q.length >= 2 && results.length) {
+      // Keep it light: jump on Enter instead of a dropdown
+    }
+    e.target.dataset.pending = results[0]?.view || "";
+  });
+  $("#globalSearch").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      const v = e.target.dataset.pending;
+      if (v) { go(v); e.target.blur(); } else toast("কিছু পাওয়া যায়নি");
+    }
+  });
+
+  /* ---------------- Browser ---------------- */
+  function normalizeUrl(v) {
+    v = v.trim();
+    if (!v) return "";
+    if (/^[a-z][a-z0-9+.-]*:\/\//i.test(v)) return v;
+    if (/^[\w.-]+\.[a-z]{2,}(\/.*)?$/i.test(v)) return "https://" + v;
+    return "https://www.google.com/search?q=" + encodeURIComponent(v);
+  }
+  function openSite(v) {
+    const url = normalizeUrl(v);
+    if (!url) return;
+    $("#browserUrl").value = url;
+    const frame = $("#browserFrame");
+    frame.src = url;
+    $("#browserNote").style.display = "none";
+  }
+  $("#browserForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    openSite($("#browserUrl").value);
+  });
+  $("#browserBack").addEventListener("click", () => { const f = $("#browserFrame"); try { f.contentWindow.history.back(); } catch (_) {} });
+
+  /* ---------------- Init ---------------- */
+  renderMenus();
+  renderHome();
+  renderAI();
+  renderOthers();
+  applyTheme();
+
+  // Hash routing
+  const fromHash = () => {
+    const h = (location.hash || "#home").slice(1);
+    if (VIEWS.includes(h)) go(h, { silent: true });
+  };
+  addEventListener("hashchange", fromHash);
+  fromHash();
+
+  // Swipe to open drawer (edge swipe)
+  let tx = 0, ty = 0, tracking = false;
+  document.addEventListener("touchstart", (e) => {
+    const t = e.touches[0]; tx = t.clientX; ty = t.clientY;
+    tracking = tx < 26 && Math.abs(tx) < 26;
+  }, { passive: true });
+  document.addEventListener("touchend", (e) => {
+    if (!tracking) return; tracking = false;
+    const t = e.changedTouches[0];
+    if (t.clientX - tx > 60 && Math.abs(t.clientY - ty) < 60) openDrawer();
+  }, { passive: true });
+  document.addEventListener("touchstart", (e) => {
+    if ($("#sidebar").classList.contains("open")) {
+      const t = e.touches[0];
+      $("#sidebar").dataset.tx = String(t.clientX);
+    }
+  }, { passive: true });
+  document.addEventListener("touchend", (e) => {
+    const sb = $("#sidebar");
+    if (sb.classList.contains("open") && sb.dataset.tx) {
+      const dx = e.changedTouches[0].clientX - Number(sb.dataset.tx);
+      if (dx < -60) closeDrawer();
+      delete sb.dataset.tx;
+    }
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
