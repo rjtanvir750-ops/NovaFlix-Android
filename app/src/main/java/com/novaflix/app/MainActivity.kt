@@ -31,6 +31,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -229,11 +233,32 @@ private fun NovaFlixApp() {
     fun goMusic(url: String) { pendingMusicUrl = url; page = "Music" }
 
     MaterialTheme(colorScheme = if (dark) darkColorScheme() else lightColorScheme()) {
-        Scaffold(containerColor = MaterialTheme.colorScheme.background) { insets ->
+        Scaffold(
+            containerColor = MaterialTheme.colorScheme.background,
+            bottomBar = {
+                NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
+                    val tabs = listOf(
+                        Triple("Home", "🏠", "Home"),
+                        Triple("Browser", "🌐", "Browser"),
+                        Triple("Player", "🎬", "Player"),
+                        Triple("Music", "🎵", "Music"),
+                        Triple("Downloads", "⬇", "Downloads")
+                    )
+                    tabs.forEach { (p, icon, label) ->
+                        NavigationBarItem(
+                            selected = page == p,
+                            onClick = { page = p },
+                            icon = { Text(icon, style = MaterialTheme.typography.titleMedium) },
+                            label = { Text(label, style = MaterialTheme.typography.labelSmall) }
+                        )
+                    }
+                }
+            }
+        ) { insets ->
             Column(Modifier.fillMaxSize().padding(insets).padding(horizontal = 12.dp, vertical = 8.dp)) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Text("NovaFlix", style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary)
-                    Text("STREAM • BROWSE • VAULT", style = MaterialTheme.typography.labelSmall)
+                    Text("NovaFlix", style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                    Text("PREMIUM • STREAM • BROWSE", style = MaterialTheme.typography.labelSmall)
                 }
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     listOf("Home", "Browser", "Player", "Music", "Shorts", "Downloads", "Library", "Tools", "Vault", "Settings").forEach { item ->
@@ -264,17 +289,67 @@ private fun HomeScreen(db: AppDb, go: (String) -> Unit) {
     val scope = rememberCoroutineScope()
     var updateMsg by remember { mutableStateOf("") }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Welcome to NovaFlix", style = MaterialTheme.typography.headlineSmall)
-        Text("ভিডিও/মিউজিক প্লেয়ার, স্মার্ট ব্রাউজার (স্ট্রিম সনাক্তকরণসহ), ডাউনলোড ম্যানেজার, লাইব্রেরি, প্রাইভেট ভল্ট আর টুলস — সব এক অ্যাপে।")
-        Text("বুকমার্ক: ${db.bookmarks().size}  •  ইতিহাস: ${db.history().size}  •  ডাউনলোড রেকর্ড: ${db.downloads().size}", style = MaterialTheme.typography.bodySmall)
+        // Hero banner
+        Box(
+            Modifier.fillMaxWidth().height(190.dp)
+                .clip(RoundedCornerShape(28.dp))
+                .background(
+                    androidx.compose.ui.graphics.Brush.linearGradient(
+                        listOf(
+                            androidx.compose.ui.graphics.Color(0xFF6D28D9),
+                            androidx.compose.ui.graphics.Color(0xFF2563EB),
+                            androidx.compose.ui.graphics.Color(0xFF0F172A)
+                        )
+                    )
+                )
+                .padding(22.dp)
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("NovaFlix Premium", color = androidx.compose.ui.graphics.Color.White, style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+                Text("সিনেমা • ভিডিও • মিউজিক — এক অ্যাপেই সব", color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    "বুকমার্ক ${db.bookmarks().size}  •  ইতিহাস ${db.history().size}  •  ডাউনলোড ${db.downloads().size}",
+                    color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.75f),
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
+        }
+        // Quick grid
+        val grid = listOf(
+            Triple("🌐", "Browser", "Browser"),
+            Triple("🎬", "Player", "Player"),
+            Triple("🎵", "Music", "Music"),
+            Triple("📱", "Shorts", "Shorts"),
+            Triple("⬇", "Downloads", "Downloads"),
+            Triple("📚", "Library", "Library"),
+            Triple("🧰", "Tools", "Tools"),
+            Triple("🔐", "Vault", "Vault")
+        )
+        grid.chunked(2).forEach { rowItems ->
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                rowItems.forEach { (icon, label, target) ->
+                    Card(
+                        onClick = { go(target) },
+                        modifier = Modifier.weight(1f).height(104.dp),
+                        shape = RoundedCornerShape(22.dp)
+                    ) {
+                        Column(
+                            Modifier.fillMaxSize().padding(14.dp),
+                            verticalArrangement = Arrangement.Center,
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(icon, style = MaterialTheme.typography.headlineMedium)
+                            Spacer(Modifier.height(6.dp))
+                            Text(label, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                        }
+                    }
+                }
+                if (rowItems.size == 1) Spacer(Modifier.weight(1f))
+            }
+        }
         FeatureCard("Built-in Browser", "মাল্টি-ট্যাব, ডেস্কটপ মোড, ইনকগনিটো, বুকমার্ক, হিস্ট্রি আর পেজের ভিডিও/স্ট্রিম অটো-শনাক্তকরণ (mp4, m3u8, mpd, mp3)।", "Open Browser") { go("Browser") }
         FeatureCard("Video Player", "সরাসরি MP4/HLS লিংক চালান, SRT/VTT সাবটাইটেল, গতি নিয়ন্ত্রণ, Picture-in-Picture।", "Open Player") { go("Player") }
-        FeatureCard("Music Player + Equalizer", "অডিও লিংক/প্লেলিস্ট চালান, পজ-রিজিউম আর বিল্ট-ইন ইকুয়ালাইজার।", "Open Music") { go("Music") }
-        FeatureCard("Shorts", "ভার্টিক্যাল ফিডে ছোট ভিডিও চালান।", "Open Shorts") { go("Shorts") }
-        FeatureCard("Downloads", "ব্রাউজার থেকে পাওয়া ফাইল Android DownloadManager দিয়ে ডাউনলোড — স্ট্যাটাসসহ।", "View Downloads") { go("Downloads") }
-        FeatureCard("Library", "বুকমার্ক, ব্রাউজিং হিস্ট্রি, প্লে হিস্ট্রি আর সার্চ হিস্ট্রি।", "Open Library") { go("Library") }
-        FeatureCard("Tools Hub", "থাম্বনেইল সেভার, স্ট্যাটাস সেভার, আপডেট চেক, ফ্লোটিং (PiP) প্লেয়ার।", "Open Tools") { go("Tools") }
-        FeatureCard("Private Vault", "PIN দিয়ে সুরক্ষিত ব্যক্তিগত লিংক সংরক্ষণ।", "Open Vault") { go("Vault") }
+        FeatureCard("Tools Hub", "থাম্বনেইল সেভার, স্ট্যাটাস সেভার, ভিডিও ট্রিমার, অডিও এক্সট্রাক্টর, আপডেট চেক।", "Open Tools") { go("Tools") }
         Button(onClick = {
             scope.launch {
                 updateMsg = "আপডেট চেক হচ্ছে…"
